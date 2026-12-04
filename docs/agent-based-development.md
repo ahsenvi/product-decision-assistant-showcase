@@ -2,7 +2,7 @@
 
 How my products are planned, built and verified with Claude Code agents. The owner (me) sets goals, scope, cost and release decisions. Agents carry out planning, development, testing and tracking inside that approved scope. Prompts, repository settings and infrastructure details aren't published.
 
-Last updated 25 November 2026. The system is written down in each product repository (private) and in a shared operations repository; this page summarises it and says which parts have actually run.
+Last updated 4 December 2026. The system is written down in each product repository (private) and in a shared operations repository; this page summarises it and says which parts have actually run.
 
 ## How work flows
 
@@ -18,7 +18,7 @@ flowchart TD
   W --> G{"Basic defect?"}
   G -- "yes: back to development, at most two rounds" --> D
   G -- "no, or minor findings only" --> P["Draft pull request; minor findings become bug issues"]
-  P --> M["Merge: owner for app, config, agent and workflow files; coordinator only for tests, fixtures, research, README"]
+  P --> M["Merge: owner for features, config, agent and workflow files; coordinator for tests, fixtures, research, README and bug fixes that pass every gate"]
   PM["Product-manager subagent: prioritises every new bug; once a week proposes at most five features"] -.-> O
 ```
 
@@ -26,7 +26,7 @@ flowchart TD
 
 | Role | What it does |
 |---|---|
-| Owner | Approves a task with a status label, answers decision issues, merges the pull requests that touch the app, agent instructions or workflow, decides cost and release. |
+| Owner | Approves a task with a status label, answers decision issues, merges features and the pull requests that touch agent instructions, workflow or configuration, decides cost and release. Bug fixes to the app that pass every gate in the coordinator rules (approved bug issue, review, walkthrough, CI, no new visible copy) can be merged by the coordinator, an owner decision of 26 November 2026. |
 | Orchestrator | Chooses which project and task is next, claims it, and applies that project's coordinator rules. It can't deploy, publish or change its own schedule. |
 | Coordinator | One instruction file per project. Claims the task, runs the other roles in turn, opens the draft pull request, applies the merge policy. |
 | Development subagent | Implements one approved issue on its own branch and reports what it ran. |
@@ -50,7 +50,9 @@ flowchart TD
 
 **First run on 25 and 26 November 2026 (Rota).** A hand-started first full walkthrough of the running app filed 12 issues: two basic defects (a city name auto-matched as a verified place, and an edited day plan being wiped), seven minor defects and three observations. The product-manager role prioritised them, and two cloud sessions fixed the two basic defects in draft pull requests that I merged on 26 November. The walkthrough also ran inside later pull requests as the gate. That is a first run, not a measurement of how many defects the role finds.
 
-**Specified, not run yet.** The same two roles in the decision-assistant project (set up on 26 November 2026, pull request merged the same day), the weekly feature proposals, and a Friday-evening routine that updates my portfolio site and these GitHub pages through pull requests I merge. The routines are not scheduled yet.
+**Specified, not run yet.** The same two roles in the decision-assistant project (set up on 26 November 2026, pull request merged the same day) and the weekly feature proposals. [CONFIRM: whether the product-manager role's weekly proposals have run; the feature ideas filed in early December 2026 were written by me.]
+
+**Friday-evening update.** A Friday routine updates my portfolio site and these GitHub pages through draft pull requests that I merge. This page was updated by that routine on 4 December 2026.
 
 ## Limits and what I haven't measured
 
